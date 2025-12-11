@@ -66,6 +66,35 @@ document.addEventListener('DOMContentLoaded', () => {
 					rotation = initialRotation
 				}
 
+				const phaseTwoStartOffsets = [0.5, 0.55, 0.6, 0.65]
+				const phase2Start = phaseTwoStartOffsets[index]
+				const phase2End = Math.min(
+					phase2Start + (0.9 - phase2Start) * 0.9,
+					0.95
+				)
+				const finalX = spotlightImgFinalPos[index][0]
+				const finalY = spotlightImgFinalPos[index][1]
+
+				if (progress >= phase2Start && progress <= 0.95) {
+					let phase2Progress
+
+					if (progress >= phase2End) {
+						phase2Progress = 1
+					} else {
+						const linearProgress =
+							(progress - phase2Start) / (phase2End - phase2Start)
+						phase2Progress = 1 - Math.pow(1 - linearProgress, 3)
+					}
+
+					x = -50 + phase2Progress * (finalX + 50)
+					y = -50 + phase2Progress * (finalY + 50)
+					rotation = initialRotation * (1 - phase2Progress)
+				} else if (progress > 0.95) {
+					x = finalX
+					y = finalY
+					rotation = 0
+				}
+
 				gsap.set(img, {
 					transform: `translate(${x}%, ${y}%) rotate(${rotation}deg)`,
 				})
